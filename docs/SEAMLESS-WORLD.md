@@ -8,7 +8,7 @@ not a fully qualified replacement or release.
 ## Playable behavior
 
 Enable **Seamless**, the first entry in Mods and marked **Experimental**.
-It is disabled by default. Ordinary reciprocal screen
+Fresh profiles enable it with adaptive Fit; explicit saved choices are preserved. Ordinary reciprocal screen
 connections form a continuous world: the camera follows the player, adjacent
 terrain is visible, and neighboring native actors advance before entry.
 Room handoffs keep those actor instances rather than respawning them.

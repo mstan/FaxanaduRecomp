@@ -17,7 +17,7 @@ id = "seamless-world"
 name = "Seamless"
 description = "Continuous connected rooms with adaptive Fit to screen. Resize freely; mouse wheel changes pixel zoom; F4 shows the connected map. Preliminary playtest passed; broader gameplay coverage is ongoing."
 group = "Display"
-default_enabled = false
+default_enabled = true
 experimental = true
 exclusive_groups = ["display-mode", "player-controller"]
 
