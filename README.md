@@ -34,7 +34,7 @@ enable the mod, and launch Faxanadu with Link's movement, sword beams, vertical
 stabs and all eight spells. See [controls and details](docs/LINK_MOD.md).
 
 Optional **Seamless** appears first in Mods, marked **Experimental** and
-disabled by default. It joins connected rooms, advances neighboring actors,
+enabled with adaptive Fit for fresh profiles; explicit saved choices are preserved. It joins connected rooms, advances neighboring actors,
 and adapts the world view to your window with Fit to screen. Mouse wheel
 changes pixel zoom; F4 shows the connected map. Dialogue and pause preserve
 the expanded view. It passed a preliminary owner playtest; broader gameplay
