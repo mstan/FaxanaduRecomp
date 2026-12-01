@@ -39,7 +39,7 @@ if(NESRECOMP_BACKEND STREQUAL "cycle")
             mods/zelda2/link_controller.c mods/zelda2/fax_link.c mods/zelda2/link_assets.c
             "${NESRECOMP_ROOT}/runner/src/foreign_controller.c"
             "${NESRECOMP_ROOT}/runner/src/mod_audio.c"
-        MODS GAME_ID "faxanadu-usa"
+        GAME_ID "faxanadu-usa"
         PLAYERS 1 REGION NTSC PASSWORD_SAVE "faxanadu.srm" PASSWORD_SAVE_LABEL "Mantra"
         BOXART "${CMAKE_CURRENT_SOURCE_DIR}/boxart.tga")
     target_sources(FaxanaduRecomp PRIVATE override_text.c
