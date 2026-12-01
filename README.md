@@ -21,7 +21,6 @@ Built with the [NESRecomp](https://github.com/mstan/nesrecomp) framework.
 Default cycle controls: arrows move, Z is A, X is B, Enter is Start and
 Backslash is Select. Escape opens the menu, Tab fast-forwards, and F8/F9
 save/load the cycle state. Use Controls to remap inputs in `config.ini`.
-Older `keybinds.ini` and F5/F6/F7 instructions below apply to the legacy host.
 
 ## Quick Start
 
@@ -92,15 +91,10 @@ Prerequisites: Windows 10+, Visual Studio 2022, CMake 3.20+ (SDL2 is bundled)
 git clone https://github.com/mstan/FaxanaduRecomp
 cd FaxanaduRecomp
 
-# Windows
-setup.bat
-
-# Linux / macOS
-chmod +x setup.sh && ./setup.sh
+git submodule update --init --recursive
 ```
 
-This initializes the pinned [nesrecomp](https://github.com/mstan/nesrecomp)
-submodule and links the Nestopia oracle core.
+This fetches the pinned [nesrecomp](https://github.com/mstan/nesrecomp) and recomp-ui submodules.
 
 Then build:
 
@@ -116,11 +110,8 @@ has been translated to C by [NESRecomp](nesrecomp/) and compiled to native x64.
 
 | File | Purpose |
 |------|---------|
-| `extras.c` | Faxanadu-specific hooks (mantra injection, auto-load) |
 | `game.cfg` | Recompiler config (dispatch tables, trampolines) |
 | `baserom_annotations.csv` | Address annotations for generated code |
-| `generated/faxanadu_full.c` | Recompiled 6502 code (committed) |
-| `generated/faxanadu_dispatch.c` | Dispatch table (committed) |
 | `reference/` | Reference screenshots for visual regression |
 
 ## License
@@ -150,8 +141,7 @@ components retain their own licenses.
 
 Cycle Windows builds use `tools/build.ps1 -Rom <original-ROM>`. Create a ROM-free
 ZIP with `tools/make_release.ps1 -Rom <original-ROM>`; `-SkipBuild -BuildDir
-build-cycle` packages an existing production cycle build. Legacy C remains
-available through explicit CMake selection.
+build-cycle` packages an existing production cycle build.
 
 
 The October 2026 USA coverage pass exercises original entries for all six
