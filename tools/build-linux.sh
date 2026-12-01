@@ -7,11 +7,10 @@ APP_NAME="Faxanadu"
 CMAKE_TARGET="FaxanaduRecomp"
 ROM_EXTS="nes"                             # AppRun auto-finds *.nes next to the AppImage
 EXTRA_ARGS=""
-REGEN_CMD=""                               # generated C is committed; regen is the Windows recompiler
+REGEN_CMD=""                               # generated C is produced in the build tree at configure
 PREBUILD_CMD=""
 POSTBUILD_CMD=""
-# prod/debug -> framework cmake flags. NESRECOMP_ENABLE_TRACE OFF strips the TCP
-# server from production builds.
-PROD_CMAKE_FLAGS=( -DNESRECOMP_ENABLE_TRACE=OFF )
-DEBUG_CMAKE_FLAGS=( -DNESRECOMP_ENABLE_TRACE=ON )
+# prod/debug -> engine cmake flags (debug adds the window's developer surface).
+PROD_CMAKE_FLAGS=()
+DEBUG_CMAKE_FLAGS=( -DNESRECOMP_DEV_UI=ON )
 source "$NES_ENGINE/tools/build_cycle_linux.sh" "$@"
