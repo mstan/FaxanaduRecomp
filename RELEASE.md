@@ -5,7 +5,7 @@ using an original Faxanadu USA ROM. No ROM or player data ships.
 
 ```powershell
 powershell -File tools/make_release.ps1 -Rom <USA-ROM>
-# Or package an already validated cycle build:
+# Or package an already validated release-profile build (a quick tree is refused):
 powershell -File tools/make_release.ps1 -Rom <USA-ROM> -BuildDir <build> -SkipBuild
 ```
 

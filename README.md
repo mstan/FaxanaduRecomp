@@ -141,7 +141,8 @@ components retain their own licenses.
 
 Cycle Windows builds use `tools/build.ps1 -Rom <original-ROM>`. Create a ROM-free
 ZIP with `tools/make_release.ps1 -Rom <original-ROM>`; `-SkipBuild -BuildDir
-build-cycle` packages an existing production cycle build.
+<build>` packages an existing production cycle build. Releases are built with
+the optimized release profile; the packager refuses a quick (`tools/build.ps1`) tree.
 
 
 The October 2026 USA coverage pass exercises original entries for all six
