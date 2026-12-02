@@ -26,8 +26,6 @@ All eight spells are unlocked and use native MP. Sword beams require full HP.
 The mod is disabled by default. Native equipment, quests and mantras remain.
 '@
 $buildPath = if ([IO.Path]::IsPathRooted($BuildDir)) { $BuildDir } else { Join-Path $root $BuildDir }
-if (-not $SkipBuild) {
-    & (Join-Path $PSScriptRoot 'build.ps1') -Rom $Rom -BuildDir $buildPath -EngineRoot $EngineRoot -RecompUi $RecompUi
-    if ($LASTEXITCODE) { throw 'Cycle build failed.' }
-}
-& (Join-Path $EngineRoot 'tools/package_cycle_windows.ps1') -ProjectRoot $root -Target 'FaxanaduRecomp' -Title 'Faxanadu' -BuildDir $buildPath -Rom $Rom -EngineRoot $EngineRoot -RecompUi $RecompUi -SkipBuild -GameNotes $notes -RedistDir $RedistDir
+# The engine packager builds the optimized release profile and refuses to package
+# any other tree (also under -SkipBuild); tools/build.ps1 stays the quick day-to-day build.
+& (Join-Path $EngineRoot 'tools/package_cycle_windows.ps1') -ProjectRoot $root -Target 'FaxanaduRecomp' -Title 'Faxanadu' -BuildDir $buildPath -Rom $Rom -EngineRoot $EngineRoot -RecompUi $RecompUi -SkipBuild:$SkipBuild -GameNotes $notes -RedistDir $RedistDir
